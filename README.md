@@ -14,7 +14,7 @@ Made for IT 120, Integrative Programming and Technologies.
 
 | Member | Responsibilities |
 | --- | --- |
-| Marc Red M. Caspe | Project setup, views and URLs, interface, forms and validation, TextBee integration, testing, documentation and demonstration |
+| Van Jaynard Fiel | Project setup, views and URLs, interface, forms and validation, TextBee integration, testing, documentation and demonstration |
 
 ## Main features
 
@@ -133,13 +133,13 @@ Manual results:
 
 | Test case | Expected result | Actual result | Date |
 | --- | --- | --- | --- |
-| Valid number and message | Message is submitted and the status is shown | Not yet run | |
-| Empty phone number | Form asks for a number | Not yet run | |
-| Empty message | Form asks for a message | Not yet run | |
-| Invalid number (`12345`) | Form asks for a valid number | Not yet run | |
-| Missing or wrong API key | Clear error that does not show the key | Not yet run | |
-| No internet connection | Clear connection error | Not yet run | |
-| Successful TextBee reply | "Message submitted", not "delivered" | Not yet run | |
+| Valid number and message | Message is submitted and the status is shown | Passed. "Hello World" was sent through SIM 2 and arrived on the test phone at 11:48 AM | December 24, 2026 |
+| Empty phone number | Form asks for a number | Passed. Showed "Enter the recipient's mobile number." | December 24, 2026 |
+| Empty message | Form asks for a message | Passed. Showed "Write a message before sending." | December 24, 2026 |
+| Invalid number (`12345`) | Form asks for a valid number | Passed. Showed "Enter a valid mobile number, like 0917 123 4567" | December 24, 2026 |
+| Missing API key | Clear error that does not show the key | Passed. Showed "No TextBee API key is set." A wrong key is covered by the automated tests | December 24, 2026 |
+| No internet connection | Clear connection error | Passed. Showed "Could not reach TextBee. Check your internet connection and try again." | December 24, 2026 |
+| Successful TextBee reply | Submitted, not "delivered" | Passed. Showed "Sent to the carrier" and "Delivery is not confirmed yet" | December 24, 2026 |
 
 ## Known limitations
 
