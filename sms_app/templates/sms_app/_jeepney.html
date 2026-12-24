@@ -1,0 +1,48 @@
+{# A jeepney facing right. Pass "sign" for the words on its roof signboard. #}
+<svg class="jeepney" viewBox="0 0 520 270" role="img" aria-label="Jeepney with a signboard reading {{ sign }}">
+  <ellipse cx="258" cy="252" rx="236" ry="9" fill="#000" opacity=".22"/>
+  <g class="chassis">
+    <!-- parcels on the roof -->
+    <path d="M44 30h46v36H44z" fill="#c98a4b"/><path d="M64 30h7v36h-7z" fill="#f3d9b1"/>
+    <path d="M52 10h34v20H52z" fill="#0d7377"/><path d="M66 10h6v20h-6z" fill="#ffbe2e"/>
+    <path d="M94 42h30v24H94z" fill="#e8b071"/><path d="M94 52h30v4H94z" fill="#d1331f"/>
+    <!-- signboard -->
+    <path d="M160 52v16M350 52v16" stroke="#1b2340" stroke-width="6"/>
+    <rect x="134" y="8" width="244" height="48" rx="7" fill="#1b2340"/>
+    <rect x="139" y="13" width="234" height="38" rx="4" fill="#fff" stroke="#ffbe2e" stroke-width="3"/>
+    <text class="sign" data-fit="212" x="256" y="41" text-anchor="middle" fill="#d1331f" font-size="25" {% if live %}data-preview-to{% endif %}>{{ sign }}</text>
+    <!-- roof -->
+    <path d="M22 66h352q14 0 18 12H18q-4-12 4-12z" fill="#ffbe2e"/>
+    <path d="M18 78h374v6H18z" fill="#0d7377"/>
+    <!-- cabin -->
+    <path d="M26 84h340l32 54h72q22 0 24 24v48H26z" fill="#d1331f"/>
+    <path d="M40 92h304v46H40z" fill="#1b2340"/>
+    <!-- passengers -->
+    <g><circle cx="82" cy="117" r="12" fill="#b9774f"/><path d="M69 116a13 13 0 0 1 26-1q-13-8-26 1z" fill="#2a1a1a"/><path d="M62 138q2-12 20-12t20 12z" fill="#ffbe2e"/>
+       <circle cx="154" cy="116" r="12" fill="#d79a6d"/><path d="M140 130v-14a14 14 0 0 1 28 0v14q-4-20-14-20t-14 20z" fill="#4a2618"/><path d="M134 138q2-11 20-11t20 11z" fill="#6cc5c1"/>
+       <circle cx="228" cy="117" r="12" fill="#a9683f"/><path d="M213 112h32l-5-4q-2-8-12-8t-11 8z" fill="#fff"/><path d="M208 138q2-12 20-12t20 12z" fill="#e8b071"/>
+       <circle cx="312" cy="116" r="12" fill="#c98a5e"/><path d="M299 114a13 13 0 0 1 26 0q-12-7-26 0z" fill="#2a1a1a"/><path d="M292 138q2-12 20-12t20 12z" fill="#f4f4f4"/></g>
+    <g fill="#c4cfda"><path d="M112 88h7v52h-7zM186 88h7v52h-7zM264 88h9v52h-9z"/></g>
+    <path d="M352 92h9l27 46h-36z" fill="#bfe6ee"/><path d="M356 92h5l14 24-6 6z" fill="#fff" opacity=".7"/>
+    <!-- painted side -->
+    <path d="M26 138h374v5H26z" fill="#ffbe2e"/>
+    <path d="M26 192h468v7H26z" fill="#0d7377"/><path d="M26 199h468v5H26z" fill="#ffbe2e"/>
+    <text class="sign" x="252" y="184" text-anchor="middle" font-size="40" fill="#fff" stroke="#1b2340" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Padala</text>
+    <g fill="#ffbe2e"><path id="star" d="m0-13 3.800 8.300 9 1-6.700 6.100 1.900 8.900-8-4.500-8 4.500 1.900-8.900-6.700-6.100 9-1z" transform="translate(158 169)"/><use href="#star" x="188"/><use href="#star" x="-108"/></g>
+    <path d="M384 158q36-18 74 0" fill="none" stroke="#ffbe2e" stroke-width="4" stroke-linecap="round"/>
+    <!-- chrome nose -->
+    <path d="M478 142q16 2 16 20v28h-16z" fill="#c4cfda"/><path d="M482 150v36M488 154v32" stroke="#1b2340" stroke-width="2"/>
+    <circle cx="488" cy="166" r="13" fill="#e7edf2" stroke="#1b2340" stroke-width="3"/><circle cx="491" cy="166" r="7" fill="#fff3b8"/>
+    <path d="M446 138v-15l10-7 2 6 8 2-6 6v8z" fill="#c4cfda"/>
+    <rect x="474" y="203" width="38" height="11" rx="5" fill="#c4cfda"/><rect x="4" y="206" width="34" height="8" rx="4" fill="#c4cfda"/>
+    <path d="M18 92v112M8 206V92" stroke="#c4cfda" stroke-width="4"/><path d="M8 110h10M8 134h10M8 158h10M8 182h10" stroke="#c4cfda" stroke-width="4"/>
+    <!-- wheel arches -->
+    <path d="M82 210a36 36 0 0 1 72 0zM386 210a36 36 0 0 1 72 0z" fill="#1b2340"/>
+  </g>
+  {% for x in '01' %}
+  <g transform="translate({% if x == '0' %}118{% else %}422{% endif %} 220)"><g class="wheel">
+    <circle r="31" fill="#15182b"/><circle r="19" fill="#c4cfda"/><circle r="13" fill="#d1331f"/>
+    <path d="m0-13 3.800 8.300 9 1-6.700 6.100 1.900 8.900-8-4.500-8 4.500 1.900-8.900-6.700-6.100 9-1z" fill="#ffbe2e"/>
+  </g></g>
+  {% endfor %}
+</svg>

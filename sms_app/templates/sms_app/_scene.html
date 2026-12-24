@@ -1,0 +1,21 @@
+{# Fixed backdrop. Its colors come from style.css and follow the time of day. #}
+<div class="scene" aria-hidden="true">
+  <svg class="land" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMax slice">
+    <g class="stars" fill="#fff"><circle cx="180" cy="180" r="2"/><circle cx="330" cy="90" r="1.500"/><circle cx="520" cy="210" r="2"/><circle cx="700" cy="120" r="1.500"/><circle cx="860" cy="230" r="2"/><circle cx="960" cy="90" r="2.500"/><circle cx="1230" cy="250" r="1.500"/><circle cx="1330" cy="130" r="2"/><circle cx="80" cy="300" r="1.500"/><circle cx="620" cy="320" r="1.500"/></g>
+    <circle class="sun" r="92"/>
+    <path class="hill a" d="M0 470Q130 360 290 420T560 400Q700 290 830 380T1090 400Q1230 300 1440 400V700H0z"/>
+    <path class="hill b" d="M0 540Q190 440 400 510T800 500T1160 490T1440 510V700H0z"/>
+    <g class="hill c">
+      <path d="M0 610Q260 540 560 590T1080 580T1440 590V700H0z"/>
+      <g id="palm"><path d="M676 600q10-90-6-168l9-2q20 80 11 170z"/><path d="M674 434q-34-34-76-6 34-4 50 8-34 2-48 36 32-24 68-28-14 20-8 50 16-26 22-46 20 14 26 44 14-34-10-52 34 0 56 26-8-40-50-42 18-12 48-8-36-28-78 18z"/></g>
+      <use href="#palm" transform="translate(280 160) scale(.72)"/>
+      <use href="#palm" transform="translate(842 26) scale(.95)"/>
+      <use href="#palm" transform="translate(-420 60) scale(.88)"/>
+    </g>
+  </svg>
+  <svg class="bunting" height="74" width="100%"><defs><pattern id="flags" width="360" height="74" patternUnits="userSpaceOnUse">
+    <path d="M0 6Q180 50 360 6" fill="none" stroke="#1b2340" stroke-width="2"/>
+    <path d="M22 11l34 7-22 28z" fill="#d1331f"/><path d="M76 21l36 4-20 30z" fill="#ffbe2e"/><path d="M134 27h36l-18 32z" fill="#fff"/><path d="M190 28l36-1-18 32z" fill="#0d7377"/><path d="M248 25l36-5-14 32z" fill="#f2789f"/><path d="M304 17l34-7-12 34z" fill="#d1331f"/>
+  </pattern></defs><rect width="100%" height="74" fill="url(#flags)"/></svg>
+  <div class="road"></div>
+</div>

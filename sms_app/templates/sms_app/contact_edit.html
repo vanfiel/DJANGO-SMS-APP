@@ -1,0 +1,16 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}Edit contact{% endblock %}
+{% block content %}
+<section class="sheet narrow">
+  <h1>Edit contact</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include 'sms_app/_field.html' with field=form.name %}
+    {% include 'sms_app/_field.html' with field=form.phone %}
+    <div class="actions">
+      <button class="primary">Save contact</button>
+      <a class="button" href="{% url 'contacts' %}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

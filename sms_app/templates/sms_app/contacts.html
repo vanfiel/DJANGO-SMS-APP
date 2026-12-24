@@ -1,0 +1,31 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}Contacts{% endblock %}
+{% block content %}
+<section class="sheet">
+  <h1>Contacts</h1>
+  <form class="inline-form" method="post" novalidate>
+    {% csrf_token %}
+    {% include 'sms_app/_field.html' with field=form.name %}
+    {% include 'sms_app/_field.html' with field=form.phone %}
+    <button class="primary">Save contact</button>
+  </form>
+
+  {% if contacts %}
+    <ul class="people">
+      {% for contact in contacts %}
+        <li>
+          <strong class="plate">{{ contact.name }}</strong>
+          <span class="number">{{ contact.phone }}</span>
+          <span class="actions">
+            <a class="button" href="{% url 'compose' %}?to={{ contact.pk }}">Text</a>
+            <a class="button" href="{% url 'edit_contact' contact.pk %}">Edit</a>
+            <form method="post" action="{% url 'delete_contact' contact.pk %}" data-confirm="Remove {{ contact.name }} from contacts?">{% csrf_token %}<button class="danger">Remove</button></form>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty-state">No contacts yet. Save someone above and they will appear as a shortcut when you compose.</p>
+  {% endif %}
+</section>
+{% endblock %}

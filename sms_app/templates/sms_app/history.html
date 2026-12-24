@@ -1,0 +1,43 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}History{% endblock %}
+{% block content %}
+<section class="sheet">
+  <div class="heading-row">
+    <h1>History</h1>
+    <form class="search" role="search">
+      <input type="hidden" name="show" value="{{ active }}">
+      <input type="search" name="q" value="{{ query }}" aria-label="Search messages" placeholder="Name, number or text">
+      <button>Search</button>
+    </form>
+  </div>
+
+  <nav class="tabs" aria-label="Filter by status">
+    {% for tab in tabs %}
+      <a class="tab-{{ tab.key }}" href="?show={{ tab.key }}{% if query %}&amp;q={{ query|urlencode }}{% endif %}" {% if tab.key == active %}aria-current="true"{% endif %}><b>{{ tab.count }}</b>{{ tab.label }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if page.object_list %}
+    <ul class="tickets">
+      {% for sms in page %}
+        <li><a href="{% url 'message_detail' sms.pk %}">
+          <span class="stub {{ sms.status }}">{{ sms.get_status_display }}{% if sms.is_demo %} (demo){% endif %}</span>
+          <span class="who"><strong>{{ sms.contact_name|default:sms.recipient }}</strong><time datetime="{{ sms.created_at|date:'c' }}">{{ sms.created_at|date:'M j, g:i A' }}</time></span>
+          <span class="what">{{ sms.body|truncatechars:90 }}</span>
+        </a></li>
+      {% endfor %}
+    </ul>
+    {% if page.has_other_pages %}
+      <nav class="pages" aria-label="Pages">
+        {% if page.has_previous %}<a href="?show={{ active }}&amp;q={{ query|urlencode }}&amp;page={{ page.previous_page_number }}">Newer</a>{% endif %}
+        <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}<a href="?show={{ active }}&amp;q={{ query|urlencode }}&amp;page={{ page.next_page_number }}">Older</a>{% endif %}
+      </nav>
+    {% endif %}
+  {% elif query or active != 'all' %}
+    <p class="empty-state">No messages match. <a href="{% url 'history' %}">Show all messages</a></p>
+  {% else %}
+    <p class="empty-state">Nothing sent yet. <a href="{% url 'compose' %}">Send your first text</a></p>
+  {% endif %}
+</section>
+{% endblock %}

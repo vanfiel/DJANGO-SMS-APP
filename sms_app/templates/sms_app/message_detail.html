@@ -1,0 +1,56 @@
+{% extends 'sms_app/base.html' %}
+{% block title %}Message to {{ sms.recipient }}{% endblock %}
+{% block content %}
+<section class="sheet" {% if sms.can_refresh %}data-track="{% url 'refresh_status' sms.pk %}" data-status="{{ sms.status }}"{% endif %}>
+  <h1>
+    {% if sms.status == 'failed' %}Message not sent
+    {% elif sms.status == 'unknown' %}Status unconfirmed
+    {% elif sms.status == 'delivered' %}Message delivered
+    {% elif sms.status == 'sent' %}Sent to the carrier
+    {% else %}Message submitted{% endif %}
+  </h1>
+
+  {% if sms.is_demo %}<p class="notice demo"><strong>Simulated in demo mode.</strong> No real SMS was sent.</p>{% endif %}
+
+  {% if sms.error %}<p class="notice error">{{ sms.error }}</p>{% endif %}
+
+  {% firstof contact.name sms.recipient as sign %}
+  {% if sms.status == 'failed' or sms.status == 'unknown' %}
+    <div class="stalled {{ sms.status }}">{% include 'sms_app/_jeepney.html' %}</div>
+  {% else %}
+    <div class="route at-{{ sms.status }}">
+      <div class="traveller">{% include 'sms_app/_jeepney.html' %}</div>
+      <ol>
+        {% for step in steps %}
+          <li class="{% if step.done %}done{% endif %}{% if step.current %} current{% endif %}" {% if step.current %}aria-current="step"{% endif %}>
+            <strong>{{ step.title }}</strong><span>{{ step.note }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% if sms.status != 'delivered' %}
+      <p class="hint">Delivery is not confirmed yet. Some carriers never send a delivery report, so a text can arrive and still stop at Carrier.</p>
+    {% endif %}
+  {% endif %}
+
+  <dl class="facts">
+    <div><dt>To</dt><dd>{% if contact %}{{ contact.name }}, {% endif %}{{ sms.recipient }}</dd></div>
+    <div><dt>From</dt><dd>{% if sms.sim_slot is None %}Phone default SIM{% else %}{{ sms.get_sim_slot_display }}{% endif %}</dd></div>
+    <div><dt>Time</dt><dd>{{ sms.created_at|date:'M j, Y, g:i A' }}</dd></div>
+    <div><dt>Length</dt><dd>{{ sms.body|length }} character{{ sms.body|length|pluralize }}, {{ sms.parts }} SMS</dd></div>
+  </dl>
+  <p class="letter">{{ sms.body }}</p>
+
+  <div class="actions">
+    {% if sms.status == 'failed' %}
+      <a class="button primary" href="{% url 'compose' %}?copy={{ sms.pk }}">Edit and try again</a>
+    {% else %}
+      <a class="button primary" href="{% url 'compose' %}">Write another</a>
+    {% endif %}
+    {% if sms.can_refresh %}
+      <form method="post" action="{% url 'refresh_status' sms.pk %}">{% csrf_token %}<button>Check status</button></form>
+    {% endif %}
+    <form method="post" action="{% url 'delete_message' sms.pk %}" data-confirm="Remove this message from history? This does not unsend the text.">{% csrf_token %}<button class="danger">Remove from history</button></form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Send a text{% endblock %} | Padala</title>
+  <link rel="icon" href="{% static 'sms_app/icon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'sms_app/style.css' %}">
+  <script>
+    // Match the sky to the viewer's clock: day, sunset or night.
+    const hour = new Date().getHours();
+    document.documentElement.dataset.sky = hour >= 6 && hour < 16 ? 'day' : hour >= 16 && hour < 19 ? 'sunset' : 'night';
+  </script>
+  <script src="{% static 'sms_app/app.js' %}" defer></script>
+</head>
+<body class="{% block page %}{% endblock %}">
+  {% include 'sms_app/_scene.html' %}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="{% url 'compose' %}">
+      <img src="{% static 'sms_app/icon.svg' %}" alt="" width="48" height="40">Padala
+    </a>
+    {% with here=request.resolver_match.url_name %}
+    <nav aria-label="Main">
+      <a href="{% url 'compose' %}" {% if here == 'compose' %}aria-current="page"{% endif %}>Compose</a>
+      <a href="{% url 'history' %}" {% if here == 'history' or here == 'message_detail' %}aria-current="page"{% endif %}>History</a>
+      <a href="{% url 'contacts' %}" {% if here == 'contacts' or here == 'edit_contact' %}aria-current="page"{% endif %}>Contacts</a>
+    </nav>
+    {% endwith %}
+  </header>
+  <main id="main">
+    {% for message in messages %}
+      <p class="notice {{ message.tags }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<div class="field{% if field.errors %} has-error{% endif %}">
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {{ field }}
+  {% if field.errors %}<p class="error" id="{{ field.auto_id }}_error">{{ field.errors.0 }}</p>{% endif %}
+</div>

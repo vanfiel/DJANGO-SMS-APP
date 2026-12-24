@@ -1,0 +1,48 @@
+{% extends 'sms_app/base.html' %}
+{% block page %}on-road{% endblock %}
+{% block content %}
+<div class="compose">
+  <section class="sheet">
+    <h1>Send a text</h1>
+
+    {% if is_demo %}
+      <p class="notice demo"><strong>Demo mode is on.</strong> Sending is simulated and no real SMS goes out.</p>
+    {% elif not is_configured %}
+      <p class="notice error"><strong>TextBee is not connected.</strong> Add your API key to the .env file, then restart the server.</p>
+    {% endif %}
+
+    <form method="post" action="{% url 'compose' %}" novalidate data-compose>
+      {% csrf_token %}
+      {% include 'sms_app/_field.html' with field=form.recipient %}
+      {% if contacts %}
+        <datalist id="saved-contacts">
+          {% for contact in contacts %}<option value="{{ contact.phone }}">{{ contact.name }}</option>{% endfor %}
+        </datalist>
+        <div class="chips" role="group" aria-label="Saved contacts">
+          {% for contact in contacts|slice:':6' %}
+            <button type="button" data-fill="{{ contact.phone }}" data-name="{{ contact.name }}">{{ contact.name }}</button>
+          {% endfor %}
+        </div>
+      {% endif %}
+      <fieldset class="sims">
+        <legend>{{ form.sim_slot.label }}</legend>
+        {% for choice in form.sim_slot %}
+          <label>{{ choice.tag }}<span>{{ choice.choice_label }}</span></label>
+        {% endfor %}
+        {% if form.sim_slot.errors %}<p class="error">{{ form.sim_slot.errors.0 }}</p>{% endif %}
+      </fieldset>
+      {% include 'sms_app/_field.html' with field=form.message %}
+      <p class="counter" data-counter></p>
+      <button class="primary" type="submit">Send SMS</button>
+    </form>
+  </section>
+
+  <aside class="ride" aria-label="Message preview">
+    <div class="bubble empty" data-preview-bubble>
+      <p data-preview-text>Your message rides here</p>
+      <p class="parts" data-preview-parts></p>
+    </div>
+    {% include 'sms_app/_jeepney.html' with sign='Where to?' live=True %}
+  </aside>
+</div>
+{% endblock %}
